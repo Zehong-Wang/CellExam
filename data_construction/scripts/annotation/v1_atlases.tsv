@@ -1,0 +1,6 @@
+key	dataset_id	url	levels	dataset
+lung	066943a2-fdac-4b29-b348-40cede398e4e	https://datasets.cellxgene.cziscience.com/688185ad-11c2-4172-a53a-f4f1f4076860.h5ad	ann_level_1,ann_level_2,ann_level_3	human lung and airway (nose, airway and lung tissue), single-cell RNA sequencing
+kidney	0b75c598-0893-4216-afe8-5414cab7739d	https://datasets.cellxgene.cziscience.com/4cd166f1-ef51-4137-869d-0a3688bc2bc8.h5ad	class,subclass.l1,subclass.full	human kidney, single-cell and single-nucleus RNA sequencing
+blood	e522d2cd-7927-4e59-a4ed-064009569279	https://datasets.cellxgene.cziscience.com/c1ce03ce-4b71-4b8d-b695-c3cec99cdfc2.h5ad	AIFI_L1,AIFI_L2,AIFI_L3	human blood (peripheral blood mononuclear cells), single-cell RNA sequencing
+gut	e6aaf5a4-16e9-4ea6-9733-4eafd4e473d3	https://datasets.cellxgene.cziscience.com/8b6c3914-0505-40a5-a241-a9390759f7ac.h5ad	level_1_annot,level_2_annot,level_3_annot	human gut (stomach, small intestine and large intestine), single-cell RNA sequencing
+brain	37a17b78-4864-4a42-b67b-31c00962795a	https://datasets.cellxgene.cziscience.com/bd4f1702-c5c0-4f76-9717-7ffdea263043.h5ad	class,subclass,subtype	human brain, prefrontal cortex, single-nucleus RNA sequencing

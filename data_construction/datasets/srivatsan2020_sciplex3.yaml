@@ -1,0 +1,36 @@
+# Srivatsan et al. 2020 (Science), 188 compounds x 4 doses in A549, K562 and MCF7 (24 h; A549 also 72 h), two
+# replicate plates per condition; nuclei hashed per well, combinatorial-indexing single-nucleus RNA-seq (scPerturb h5ad).
+# Controls are matched within each plate (obs.control_match); halves split the cells within each plate.
+name: srivatsan2020_sciplex3
+source: downloads/scperturb/SrivatsanTrapnell2020_sciplex3.h5ad
+species: human
+pert_type: drug
+licence: not stated in the h5ad; GEO GSE139944 (public), scPerturb harmonised file
+obs:
+  derive:                         # '+' joins combinations in pert_id: rename the two labels holding '(+)'
+    compound:
+      from: perturbation
+      map: {'(+)-JQ1': JQ1, 'ENMD-2076 L-(+)-Tartaric acid ': ENMD-2076 L-tartaric acid}
+  pert_id: compound               # compound name ('control' = vehicle); 36,522 unhashed nuclei have no label
+  is_control: {column: perturbation, equals: control}
+  batch: plate                    # 52 plates (each condition: one well on a rep1 plate, one on a rep2 plate)
+  context: cell_line
+  time: time                      # hours (24; A549 also 72)
+  dose: dose_value                # nM
+  replicate: replicate
+  control_match: plate            # vehicle wells of the same plate
+  umi: ncounts
+var: {symbol: index, ensembl: ensembl_id}
+readout:
+  assay: single-nucleus combinatorial-indexing RNA-seq (sci-RNA-seq) with the nuclei of every well hashed; whole transcriptome
+  days_after_perturbation: null   # per unit: time (h) is a unit dimension
+  genes: whole transcriptome (110,983 features in the reference)
+  batch_unit: plate
+  match_unit: plate
+  control_text: vehicle (DMSO) only
+  dose_unit: nM
+  time_unit: h
+design: {n_splits: 5, halves: strata, nulls: 4, null_size: auto, min_cell_frac: 0.01, cell_cycle: true}
+agents:
+  targets: downloads/chembl/srivatsan2020_sciplex3/agent_targets.tsv
+  descriptions: downloads/chembl/srivatsan2020_sciplex3/agent_descriptions.tsv

@@ -1,0 +1,26 @@
+# Replogle et al. 2022 (Cell), K562 essential-gene CRISPRi Perturb-seq screen (scPerturb h5ad).
+name: replogle_k562_essential
+source: downloads/scperturb/ReplogleWeissman2022_K562_essential.h5ad
+species: human
+pert_type: CRISPRi
+seed_key: K562_essential          # seeds of the existing Replogle cache (cache/replogle/K562_essential), to reproduce it
+obs:
+  pert_id: gene                   # target symbol
+  pert_ensembl: gene_id
+  is_control: {column: gene, equals: non-targeting}
+  batch: batch                    # 10x gem group (channel)
+  context: cell_line
+  guide_id: guide_id
+  umi: UMI_count                  # UMIs per cell over all genes (X keeps 8,563 genes)
+  mito: percent_mito              # a fraction in this file
+  mito_scale: 1
+var: {symbol: index, ensembl: ensembl_id, coords: [chr, start, end]}
+readout:
+  assay: 10x Chromium single-cell RNA-seq with direct guide capture (Perturb-seq)
+  days_after_perturbation: 6      # days after transduction (replogle.SCREENS)
+  genes: the authors' expressed-gene set (8,563 genes)
+  batch_unit: 10x channel
+  library: most of them essential for the growth of cultured cells   # card text after "the library targets N genes"
+  delivery: each cell received one guide-RNA vector (two guides against the same gene)
+  context_cards: {K562: K562}   # context value -> factcards/cell_lines.json key (G13)
+design: {n_splits: 5, halves: blocks, nulls: 40, null_size: auto, min_cell_frac: 0.0, transfer_from: [replogle_rpe1]}

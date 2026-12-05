@@ -1,0 +1,29 @@
+# Norman et al. 2019 (Science), CRISPRa Perturb-seq of 105 genes activated singly and of 131 gene pairs in K562 cells
+# (SunTag CRISPRa), scPerturb h5ad 'NormanWeissman2019_filtered'. Singles are a targeting guide paired with a
+# non-targeting guide; controls are non-targeting pairs. obs.keep (2026-11-09) drops the cells with number_of_cells
+# != 1 (20,277 = 18%, incl. 6,938 with good_coverage False).
+name: norman2019_k562_crispra
+source: downloads/scperturb/NormanWeissman2019_filtered.h5ad
+species: human
+pert_type: CRISPRa
+obs:
+  pert_id: perturbation           # activated gene, pairs joined by '_' ('CEBPE_RUNX1T1'); 'control' = NegCtrl pairs
+  combo_sep: _
+  keep: [{column: number_of_cells, min: 1, max: 1}]   # one cell per droplet
+  is_control: {column: perturbation, equals: control}
+  batch: gemgroup                 # 8 10x gem groups
+  context: cell_line              # K562 (one value)
+  guide_id: guide_id
+  umi: ncounts                    # transcript counts per cell (UMI_count is the guide-capture UMIs)
+  mito: percent_mito              # a percentage in this file
+  mito_scale: 0.01
+var: {symbol: index, ensembl: ensemble_id}   # sic: scPerturb spells the column 'ensemble_id'
+readout:
+  assay: 10x Chromium single-cell RNA-seq with guide barcode capture (Perturb-seq), whole transcriptome
+  days_after_perturbation: null   # not in the h5ad nor the main text; take it from the paper's supplementary Methods
+  genes: whole transcriptome (33,694 features)
+  batch_unit: 10x channel         # the source's gem groups; 'gem group' is a G5 forbidden term
+  library: activated one at a time and in pairs   # card text after "N perturbed genes"
+  delivery: each cell received one vector with two guide RNAs (against two genes, or against one gene plus a non-targeting guide)
+  context_cards: {K562: K562}
+design: {n_splits: 5, halves: blocks, nulls: 16, null_size: auto, min_cell_frac: 0.01, cell_cycle: true}   # 16 x 164 <= half of the smallest half control pool (~5,665)

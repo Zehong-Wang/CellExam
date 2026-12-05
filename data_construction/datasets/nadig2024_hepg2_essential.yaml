@@ -1,0 +1,31 @@
+# Nadig, Replogle, ... O'Connor 2024/2025 (Nat Genet, TRADE paper), HepG2 essential-gene CRISPRi Perturb-seq screen
+# (scPerturb h5ad NadigOConner2024_hepg2). Same essential-gene library as Replogle RPE1 (2,393 targets; RACGAP1 here,
+# INCENP there), dual-guide vectors, raw counts over the authors' expressed-gene set (9,624 genes, all >= 5.6% of cells).
+# Screen differences vs Replogle K562 / RPE1 (shown in the card by the data, not by text): ~4x fewer control cells
+# (4,976), median 45 cells per target (K562 ~115). Methods facts (vcbench/tasks/M3.py SOURCE_FACTS, checked 2026-11-08):
+# dCas9-BFP-KRAB (KOX1) CRISPRi, library dJR092, 10x 3' v3, readout day 7.
+name: nadig2024_hepg2_essential
+source: downloads/scperturb/NadigOConner2024_hepg2.h5ad
+species: human
+pert_type: CRISPRi
+obs:
+  pert_id: gene                   # target symbol; 'non-targeting' = control vectors (nperts 0)
+  pert_ensembl: gene_id
+  is_control: {column: gene, equals: non-targeting}
+  batch: batch                    # 10x gem group (56 channels)
+  context: cell_line              # 'Hep-G2' (one value)
+  guide_id: guide_id
+  umi: UMI_count                  # UMIs per cell over all genes (X keeps 9,624 genes)
+  mito: percent_mito              # a fraction in this file
+  mito_scale: 1
+var: {symbol: index, ensembl: ensembl_id, coords: [chr, start, end]}   # GRCh38 (NOC2L chr1:944,203-959,309)
+readout:
+  assay: 10x Chromium single-cell RNA-seq with direct guide capture (Perturb-seq)
+  days_after_perturbation: 7      # paper Methods (M3 SOURCE_FACTS)
+  genes: the authors' expressed-gene set (9,624 genes)
+  batch_unit: 10x channel
+  library: most of them essential for the growth of cultured cells
+  delivery: each cell received one guide-RNA vector (two guides against the same gene), and the cells express the CRISPRi effector dCas9-BFP-KRAB (KOX1)
+  context_cards: {Hep-G2: HepG2}  # context value -> factcards/cell_lines.json key (G13)
+design: {n_splits: 5, halves: blocks, nulls: 40, null_size: auto, min_cell_frac: 0.0, cell_cycle: true,
+         transfer_from: [nadig2024_jurkat_essential, replogle_k562_essential, replogle_rpe1]}
