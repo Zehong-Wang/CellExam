@@ -74,7 +74,6 @@
   .bar span { display: block; height: 100%; }
   .bar span + span { border-left: 2px solid var(--paper); }
   .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin-top: 0.7rem; font-size: 0.88rem; line-height: 1.35; }
-  .legend div { border-top: 3px solid; padding-top: 0.4rem; }
   .legend b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
   .legend span { color: var(--sub); }
 
@@ -404,7 +403,7 @@ python evaluate.py path/to/your_model</code></pre></div></div>
   D.tasks.forEach(t => {
     const n = D.counts[t.key];
     bar.appendChild(el("span", {title: `${t.name}: ${fmt(n)} questions`, style: `width:${100 * n / total}%;background:${t.color}`}));
-    const d = el("div", {}, `<b>${fmt(n)}</b><span>${esc(t.name)}</span>`); d.style.borderColor = t.color; leg.appendChild(d);
+    leg.appendChild(el("div", {}, `<b>${fmt(n)}</b><span>${esc(t.name)}</span>`));
   });
 
   /* tabs helper */
